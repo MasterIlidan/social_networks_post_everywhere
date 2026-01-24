@@ -1,6 +1,7 @@
 import asyncio
 import telegram
 
+
 async def main():
     bot = telegram.Bot("8503698663:AAG7CNUVKIxRBEFURBRQt0ibLTKsThx3Knk")
     print("Updating...")
@@ -14,7 +15,8 @@ async def main():
     async with bot:
         post = (await bot.send_photo(chat_id=-1003542014583,
                                      photo=open('./emoji.jpg', 'rb'),
-                                     caption="This is emoji with thumb up"))
+                                     caption="<b>This</b> is <i>formatted caption</i> to pic with thumb up",
+                                     parse_mode="HTML"))
         print(post)
     #async with bot:
         #await bot.send_message(text='Hi MasterIllidan!', chat_id=870400157)
