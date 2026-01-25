@@ -1,7 +1,11 @@
 from abc import ABC, abstractmethod
-import Post
+from Post import Post
 class PutawayPostBase(ABC):
     @abstractmethod
-    def check(self, post: Post.Post):
+    def check(self,
+              *post: Post):
         pass
-        print("check", post)
+    @abstractmethod
+    def post(self,
+             *post: Post):
+        pass

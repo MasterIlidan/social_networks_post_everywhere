@@ -1,9 +1,14 @@
 from PutawayTask import PutawayTask as PutawayTask
 from appTypes.SupportedPlatforms import SupportedPlatforms
+from putaway.PutawayPostBase import PutawayPostBase
+from putaway.TelegramPutawayPost import TelegramPutawayPost
+from putaway.XPutawayPost import XPutawayPost
 
 
 class Poster:
     tasks: list[PutawayTask] = []
+    telegram_poster: PutawayPostBase = TelegramPutawayPost()
+    x_poster: PutawayPostBase = XPutawayPost()
     def __init__(self, tasks: list[PutawayTask]):
         self.tasks = tasks
     def post(self):
@@ -11,10 +16,10 @@ class Poster:
             print(f"task {task}. TargetPlatforms {task.targetPlatforms}")
             for platform in task.targetPlatforms:
                 print(f"platform {platform}")
-                match SupportedPlatforms:
+                match SupportedPlatforms(platform):
                     case SupportedPlatforms.X:
-                        print("Post to X")
+                        self.x_poster.post(post=task.post)
                     case SupportedPlatforms.Telegram:
-                        print("Post to Telegram")
+                        self.telegram_poster.post(post=task.post)
                     case _:
                         print(task.targetPlatforms)

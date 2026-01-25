@@ -1,6 +1,14 @@
-from PutawayPost import PutawayPostBase
+from typing import override
+
+from Post import Post
+from putaway.PutawayPostBase import PutawayPostBase
 
 
 class XPutawayPost(PutawayPostBase):
-    def check(self, post):
-        print("hello from x poster", post)
+    @override()
+    def post(self, post: Post):
+        print("post from x poster", post)
+
+    @override
+    def check(self, post: Post):
+        print("check from x poster", post)
