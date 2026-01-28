@@ -59,7 +59,7 @@ class TelegramPutawayPost(PutawayPostBase):
             async with bot:
                 post = await bot.send_media_group(chat_id=chat_id,
                                  caption=post.caption,
-                                 # parse_mode=post.captionFormat.value,
+                                 parse_mode=post.captionFormat.value,
                                  media=media_sequence)
 
 

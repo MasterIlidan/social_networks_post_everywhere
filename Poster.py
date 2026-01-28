@@ -22,4 +22,4 @@ class Poster:
                     case SupportedPlatforms.Telegram:
                         await self.telegram_poster.post(post=task.post)
                     case _:
-                        print(task.targetPlatforms)
+                        print(f"Unsopported Platfrom{task.targetPlatforms}")

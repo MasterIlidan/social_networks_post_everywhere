@@ -20,7 +20,6 @@ class Post:
         self.hasImage = False
         self.hasDocument = False
         self.caption = caption
-        #TODO: разобраться с форматированием
         self.captionFormat = caption_format
         self.media = []
         for mediaPath in media_paths:
