@@ -1,10 +1,15 @@
-from fileinput import FileInput
+from io import IOBase
 
 from appTypes.MediaType import MediaType
 
-mediaType: MediaType
-media: FileInput
 class Media:
+    mediaType: MediaType
+    media: IOBase
+    mediaPath:str
     def __init__(self, media_type: MediaType, media_path: str):
-        self.media = open(media_path)
+
+        self.media = open(media_path, "rb")
         self.mediaType = media_type
+        self.mediaPath = media_path
+        self.mediaType = media_type
+        self.mediaPath = media_path

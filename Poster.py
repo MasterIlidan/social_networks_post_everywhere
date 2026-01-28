@@ -11,15 +11,15 @@ class Poster:
     x_poster: PutawayPostBase = XPutawayPost()
     def __init__(self, tasks: list[PutawayTask]):
         self.tasks = tasks
-    def post(self):
+    async def post(self):
         for task in self.tasks:
             print(f"task {task}. TargetPlatforms {task.targetPlatforms}")
             for platform in task.targetPlatforms:
                 print(f"platform {platform}")
                 match SupportedPlatforms(platform):
                     case SupportedPlatforms.X:
-                        self.x_poster.post(post=task.post)
+                        await self.x_poster.post(post=task.post)
                     case SupportedPlatforms.Telegram:
-                        self.telegram_poster.post(post=task.post)
+                        await self.telegram_poster.post(post=task.post)
                     case _:
                         print(task.targetPlatforms)

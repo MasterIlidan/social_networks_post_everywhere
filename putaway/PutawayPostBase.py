@@ -6,6 +6,6 @@ class PutawayPostBase(ABC):
               *post: Post):
         pass
     @abstractmethod
-    def post(self,
+    async def post(self,
              *post: Post):
         pass
