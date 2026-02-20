@@ -1,3 +1,5 @@
+import base64
+import os
 import threading
 import webbrowser
 from http.server import SimpleHTTPRequestHandler, HTTPServer
@@ -31,6 +33,22 @@ class XPutawayPost(PutawayPostBase):
               f"hasAudio: {post.hasAudio}\n"
               f"hasVideo: {post.hasVideo}\n"
               f"hasDocument: {post.hasDocument}\n")
+        if post.hasMedia:
+            media_ids = []
+            for media in post.media:
+                with open(media.mediaPath, "rb") as media_file:
+                    media_data = base64.b64encode(media_file.read()).decode("utf-8")
+
+                payload = {"media_data": media_data}
+                response = self.client.media.upload_media(body=payload)
+                media_id = response.data["media_id_string"]
+                media_ids.append(media_id)
+            payload = {"text": f"{post.caption}", "media_ids": f"{media_ids}"}
+            response = self.client.posts.create(body=payload)
+        else:
+            payload = {"text": f"{post.caption}"}
+            response = self.client.posts.create(body=payload)
+
 
     client: Client
 
@@ -41,8 +59,8 @@ class XPutawayPost(PutawayPostBase):
         server_thread = threading.Thread(target=start_server, daemon=True).start()
 
         auth = OAuth2PKCEAuth(
-            client_id="Qk5lckdyT25kbkFHbmRlemVlYkY6MTpjaQ",
-            client_secret="bQmpttlxATprfgk-52aruonHlHu7j7RxvwOV4_zPCYrg4SFebY",
+            client_id=os.getenv("X_CLIENT_ID"),
+            client_secret=os.getenv("X_CLIENT_SECRET"),
             redirect_uri="http://127.0.0.1:9000/callback",
             scope="tweet.write offline.access"
         )
@@ -59,13 +77,6 @@ class XPutawayPost(PutawayPostBase):
         refresh_token = tokens["refresh_token"]  # Store for renewal
 
         self.client = Client(token=tokens)
-
-
-    @override
-    def post(self, post: Post):
-        payload = {"text": f"{post.caption}"}
-        response = self.client.posts.create(body=payload)
-        print("post from x poster", post)
 
     @override
     def check(self, post: Post):
